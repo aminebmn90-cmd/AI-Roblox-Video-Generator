@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox AI Video Maker</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d19;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:25px 0}
+.logo{font-size:38px}
+h1{color:#8b9cff}
+p{color:#aeb8ce;line-height:1.7}
+.card{
+ background:#151d31;padding:20px;
+ border:1px solid #283654;
+ border-radius:18px;margin:15px 0;
+}
+label{display:block;margin:15px 0 8px}
+textarea,select,input{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #34415e;background:#0d1425;
+ color:white;font-size:16px;
+}
+textarea{height:140px;resize:vertical}
+button{
+ width:100%;padding:15px;border:0;
+ border-radius:12px;background:#6579ff;
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:15px;
+}
+button:active{opacity:.8}
+.output{
+ white-space:pre-wrap;line-height:1.8;
+ color:#dce4ff;overflow-wrap:anywhere;
+}
+.small{font-size:12px;color:#8795b1}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="logo">🎬 🎮</div>
+ <h1>Roblox AI Video Maker</h1>
+ <p>حوّل أفكارك إلى قصص ومشاهد Roblox!</p>
+</header>
+
+<div class="card">
+ <h2>✨ إنشاء فيديو جديد</h2>
+
+ <label>اكتب فكرة القصة</label>
+ <textarea id="story" placeholder="مثلاً: فقير في Roblox يكتشف أنه يمتلك قوة سرية..."></textarea>
+
+ <label>لغة القصة</label>
+ <select id="language">
+  <option>English</option>
+  <option>العربية</option>
+ </select>
+
+ <label>عدد المشاهد</label>
+ <select id="scenes">
+  <option value="4">4 مشاهد</option>
+  <option value="6" selected>6 مشاهد</option>
+  <option value="8">8 مشاهد</option>
+  <option value="10">10 مشاهد</option>
+ </select>
+
+ <label>مدة الفيديو المستهدفة</label>
+ <select id="duration">
+  <option value="30">30 ثانية</option>
+  <option value="60" selected>دقيقة واحدة</option>
+  <option value="120">دقيقتان</option>
+ </select>
+
+ <button onclick="generate()">🚀 إنشاء القصة والمشاهد</button>
+</div>
+
+<div class="card">
+ <h2>🎥 النتيجة</h2>
+ <div id="result" class="output">ستظهر المشاهد هنا...</div>
+ <button onclick="copyResult()">📋 نسخ جميع المشاهد</button>
+ <p class="small">هذه النسخة تنشئ السيناريو والبرومبتات، ولا ترندر الفيديو بعد.</p>
+</div>
+</div>
+
+<script>
+function generate(){
+ const story=document.getElementById("story").value.trim();
+ const language=document.getElementById("language").value;
+ const count=Number(document.getElementById("scenes").value);
+ const duration=Number(document.getElementById("duration").value);
+ if(!story){
+  alert("اكتب فكرة القصة أولاً!");
+  return;
+ }
+ const perScene=Math.ceil(duration/count);
+ let text="ROBLOX AI VIDEO PROJECT\n\n";
+ text+="STORY: "+story+"\n";
+ text+="STYLE: Roblox 3D cinematic animation\n";
+ text+="LANGUAGE: "+language+"\n";
+ text+="CHARACTER CONSISTENCY: Keep the same character appearance, clothes and colors in every scene.\n\n";
+ for(let i=1;i<=count;i++){
+  text+="SCENE "+i+"\n";
+  text+="Duration: "+perScene+" seconds\n";
+  text+="Visual prompt: Roblox 3D cinematic world, consistent main characters, expressive animation, detailed environment, smooth camera movement.\n";
+  text+="Story direction: Develop this scene as part "+i+" of the following story: "+story+"\n";
+  text+="Maintain continuity with all previous scenes.\n\n";
+ }
+ document.getElementById("result").textContent=text;
+}
+function copyResult(){
+ const text=document.getElementById("result").textContent;
+ if(text==="ستظهر المشاهد هنا...")return;
+ navigator.clipboard.writeText(text)
+ .then(()=>alert("تم نسخ المشاهد!"))
+ .catch(()=>alert("تعذر النسخ."));
+}
+</script>
+</body>
+</html>
